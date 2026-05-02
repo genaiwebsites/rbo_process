@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Jeevan Rekha | Grain to Golden Oil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+  /* Process Colors */
+  --c-bran: #C19A6B;        
+  --c-hexane: #00E5FF;      
+  --c-steam: #FF2A4D;       
+  --c-enzyme: #39FF14;      
+  --c-oil: #FFD700;         
+  --c-metal: #64748B;       
+  
+  /* Fonts */
+  --font-head: 'Cormorant Garamond', serif;
+  --font-body: 'Montserrat', sans-serif;
+  --font-tech: 'JetBrains Mono', monospace;
+  
+  /* Default Scientific Dark Theme */
+  --bg: #0B132B; 
+  --bg-card: rgba(11, 19, 43, 0.6);
+  --bg-panel: #111D3B;
+  --text: #F8F9FA;
+  --text-muted: #94A3B8;
+  --accent: #FBBF24;
+  --accent-glow: rgba(251, 191, 36, 0.2);
+  --accent2: #00E5FF;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-tech: rgba(255, 255, 255, 0.05);
+  --grid-pattern: linear-gradient(var(--border-tech) 1px, transparent 1px), linear-gradient(90deg, var(--border-tech) 1px, transparent 1px);
+  --section-pad: clamp(4rem, 8vw, 8rem);
+  
+  /* Gradients for Premium Typography */
+  --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #94A3B8 100%);
+  --accent-gradient: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
+}
+
+/* Light / Purity Theme */
+[data-theme="purity"] {
+  --bg: #FDFBF7; --bg-card: rgba(255, 255, 255, 0.9); --bg-panel: #F5F1E6;
+  --text: #0B132B; --text-muted: #5C4F3A;
+  --accent: #D97706; --accent-glow: rgba(217, 119, 6, 0.15);
+  --accent2: #0284C7;
+  --border: rgba(11, 19, 43, 0.1); --border-tech: rgba(0,0,0,0.05);
+  --c-hexane: #0284C7; --c-enzyme: #15803D; --c-steam: #B91C1C;
+  
+  --title-gradient: linear-gradient(135deg, #0B132B 0%, #475569 100%);
+  --accent-gradient: linear-gradient(135deg, #D97706 0%, #92400E 100%);
+}
+
+/* Brand Theme */
+[data-theme="brand"] {
+  --bg: #111A11; --bg-card: rgba(20, 30, 20, 0.85); --bg-panel: #1A261A;
+  --text: #F4F7E6; --text-muted: #A3B182;
+  --accent: #F8B01C; --accent-glow: rgba(248, 176, 28, 0.25);
+  --accent2: #849033; 
+  --border: rgba(132, 144, 51, 0.4); --border-tech: rgba(132, 144, 51, 0.15);
+  --c-hexane: #00E5FF; --c-enzyme: #4ADE80; --c-steam: #F87171; --c-oil: #F8B01C;
+  
+  --title-gradient: linear-gradient(135deg, #F4F7E6 0%, #A3B182 100%);
+  --accent-gradient: linear-gradient(135deg, #F8B01C 0%, #B45309 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  font-family: var(--font-body); background: var(--bg); color: var(--text);
+  overflow-x: hidden; transition: background 0.6s ease, color 0.6s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   LAYOUT & ALIGNMENT
+   ========================================================================== */
+.container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); position: relative; z-index: 10; }
+
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100; 
+  padding: 1rem clamp(1.5rem, 5vw, 4rem);
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.4s ease; border-bottom: 1px solid transparent;
+}
+nav.scrolled { background: var(--bg-card); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: var(--font-head); font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; color: var(--accent); display: flex; flex-direction: column; line-height: 1.1; }
+.nav-tagline { font-family: var(--font-body); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+.theme-switcher { display: flex; gap: 0.5rem; }
+.theme-btn {
+  width: clamp(28px, 3vw, 36px); height: clamp(28px, 3vw, 36px); 
+  border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+  cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; justify-content: center;
+}
+.theme-btn svg { width: 50%; height: 50%; }
+.theme-btn:hover, .theme-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(255,255,255,0.05); }
+.theme-btn.active { background: var(--accent); color: var(--bg); }
+
+/* Typography */
+.phase-label {
+  font-family: var(--font-tech); font-size: clamp(0.65rem, 1.5vw, 0.8rem); font-weight: 700;
+  letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent);
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+}
+.phase-label::before { content: ''; width: 40px; height: 1px; background: var(--accent); }
+.headline { font-family: var(--font-head); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 500; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+.headline em { font-style: italic; color: var(--accent); }
+.body-text { font-size: clamp(0.85rem, 1.2vw, 1rem); line-height: 1.8; color: var(--text-muted); font-weight: 400; margin-bottom: 1.5rem; }
+
+/* ==========================================================================
+   HERO SECTION (Subtle Ambient Particles Only)
+   ========================================================================== */
+#hero {
+  height: 100dvh; min-height: 600px; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; text-align: center; box-sizing: border-box;
+}
+#hero-svg-wrap {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
+  z-index: 1; pointer-events: none; 
+}
+.steam-particle { fill: var(--c-oil); filter: blur(2px); opacity: 0.2; }
+
+.hero-content { position: relative; z-index: 10; padding: 0 1.5rem; max-width: 1000px; margin-top: 2rem;}
+
+.hero-title { 
+  font-family: var(--font-head); 
+  font-size: clamp(3rem, 7vw + 1rem, 7rem); 
+  line-height: 1.05; 
+  margin-bottom: 1.5rem; 
+  letter-spacing: -0.02em; 
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+}
+.hero-title em { 
+  font-style: italic; 
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-stats { display: flex; gap: clamp(1.5rem, 4vw, 4rem); justify-content: center; margin-top: 3rem; flex-wrap: wrap;}
+.stat-box { border-left: 2px solid var(--accent); padding-left: 1rem; text-align: left; }
+.stat-num { font-family: var(--font-tech); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; color: var(--accent); line-height: 1; }
+.stat-lbl { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 6px; }
+
+/* ==========================================================================
+   MATHEMATICAL PIPELINE GRID
+   ========================================================================== */
+#pipeline-section {
+  padding: var(--section-pad) 0; position: relative;
+  background-color: var(--bg-panel); background-image: var(--grid-pattern); background-size: 40px 40px;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: 1fr clamp(40px, 6vw, 90px) 1fr clamp(40px, 6vw, 90px) 1fr clamp(40px, 6vw, 90px) 1fr;
+  align-items: start;
+  row-gap: 1.5rem;
+  width: 100%; max-width: 1400px; margin: 0 auto;
+}
+
+.process-node { display: flex; flex-direction: column; align-items: center; position: relative; height: 100%; z-index: 2; min-width: 0;}
+.node-header { text-align: center; height: 60px; margin-bottom: 1rem; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.node-title { font-family: var(--font-tech); font-size: clamp(0.6rem, 1vw, 0.75rem); color: var(--text); letter-spacing: 0.1em; text-transform: uppercase;}
+.node-title span { color: var(--text-muted); display: block; font-size: 0.55rem; margin-top: 6px; }
+
+/* HARD SIZED TO PREVENT ALIGNMENT BLOWOUTS */
+.node-svg-wrapper { width: 100px; height: 120px; flex-shrink: 0; position: relative; z-index: 5; margin-bottom: 1rem; }
+.node-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
+
+.node-desc-inline {
+  font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; text-align: center;
+  background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border);
+  padding: 1rem; width: 100%; box-shadow: 0 10px 20px rgba(0,0,0,0.2); flex-grow: 1;
+}
+.node-desc-inline strong { color: var(--accent); font-weight: 600; }
+
+/* Grid mapping */
+.n-1 { grid-column: 1; grid-row: 1; }
+.n-2 { grid-column: 3; grid-row: 1; }
+.n-3 { grid-column: 5; grid-row: 1; }
+.n-4 { grid-column: 7; grid-row: 1; }
+.n-5 { grid-column: 7; grid-row: 3; }
+.n-6 { grid-column: 5; grid-row: 3; }
+.n-7 { grid-column: 3; grid-row: 3; }
+.n-8 { grid-column: 1; grid-row: 3; }
+
+/* Desktop Connectors */
+.pipe-h {
+  height: 10px; margin-top: 131px; display: flex; align-items: center; justify-content: center; z-index: 1; width: 100%;
+}
+.pipe-h svg { width: 100%; height: 15px; overflow: visible; }
+.pipe-v-bridge {
+  grid-column: 7; grid-row: 2; height: clamp(3rem, 6vw, 5rem); display: flex; justify-content: center; align-items: center; width: 100%;
+}
+.pipe-v-bridge svg { height: 100%; width: 15px; overflow: visible; }
+.pipe-mobile { display: none; }
+
+.p-1-2 { grid-column: 2; grid-row: 1; }
+.p-2-3 { grid-column: 4; grid-row: 1; }
+.p-3-4 { grid-column: 6; grid-row: 1; }
+.p-5-6 { grid-column: 6; grid-row: 3; }
+.p-6-7 { grid-column: 4; grid-row: 3; }
+.p-7-8 { grid-column: 2; grid-row: 3; }
+
+/* Animated Dash Line CSS (Uniform Yellow & Thin) */
+.anim-flow-line { 
+  fill: none; 
+  stroke: var(--c-oil); 
+  stroke-width: 1.5; 
+  stroke-dasharray: 4 4; 
+  animation: flowDash 1.2s linear infinite; 
+}
+@keyframes flowDash { to { stroke-dashoffset: -8; } }
+
+/* Mobile Stack Reset */
+@media(max-width: 1024px) {
+  .pipeline-grid { display: flex; flex-direction: column; gap: 0; }
+  .process-node { width: 100%; padding: 0; margin-bottom: 2rem;}
+  .pipe-h, .pipe-v-bridge { display: none; }
+  .pipe-mobile { display: flex; justify-content: center; align-items: center; height: 3rem; width: 100%; margin-bottom: 2rem; margin-top: -1rem;}
+  .pipe-mobile svg { height: 100%; width: 15px; overflow: visible; }
+}
+
+/* ==========================================================================
+   SCIENTIFIC SVG STYLES & INTERNAL ANIMATIONS
+   ========================================================================== */
+.svg-tank { fill: rgba(11, 19, 43, 0.8); stroke: var(--c-metal); stroke-width: 2; transition: stroke 0.3s; }
+.svg-glass { fill: rgba(0, 229, 255, 0.05); stroke: rgba(255,255,255,0.2); stroke-width: 2; transition: stroke 0.3s; }
+.svg-detail { fill: none; stroke: rgba(255,255,255,0.15); stroke-width: 1.5; }
+.svg-text-pid { font-family: var(--font-tech); font-size: 10px; fill: var(--text-muted); letter-spacing: 1px; text-anchor: middle;}
+
+[data-theme="purity"] .svg-tank { stroke: #1E293B; fill: rgba(255,255,255,0.9); }
+[data-theme="purity"] .svg-detail { stroke: #475569; }
+[data-theme="purity"] .svg-glass { fill: rgba(0,0,0,0.02); stroke: #475569; }
+[data-theme="purity"] .svg-text-pid { fill: #0F172A; font-weight: 600; }
+
+.glow-hexane { filter: drop-shadow(0 0 8px var(--c-hexane)); }
+.glow-steam { filter: drop-shadow(0 0 8px var(--c-steam)); }
+.glow-enzyme { filter: drop-shadow(0 0 12px var(--c-enzyme)); }
+.glow-oil { filter: drop-shadow(0 0 12px var(--c-oil)); }
+
+/* Core Animations */
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes spin-rev { 100% { transform: rotate(-360deg); } }
+@keyframes spin-y { 100% { transform: scaleX(-1); } }
+@keyframes drop { 0% { transform: translateY(-5px); opacity:0;} 50% {opacity:1;} 100% { transform: translateY(15px); opacity:0;} }
+@keyframes pulse { 0%, 100% { opacity: 0.6; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes rise { 0% { transform: translateY(5px); opacity:0;} 50% {opacity:1;} 100% { transform: translateY(-20px); opacity:0;} }
+
+/* Auto Bottle Fill Animation */
+@keyframes fillBottleAnim {
+  0%, 10% { transform: translateY(0px); }
+  40%, 80% { transform: translateY(-75px); }
+  100% { transform: translateY(0px); }
+}
+
+.anim-spin { transform-origin: center; animation: spin 2s linear infinite; }
+.anim-spin-rev { transform-origin: center; animation: spin-rev 2s linear infinite; }
+.anim-spin-y { transform-origin: center; animation: spin-y 0.5s linear infinite alternate; }
+.anim-drop { animation: drop 1.5s ease-in infinite; }
+.anim-pulse { transform-origin: center; animation: pulse 2s ease-in-out infinite; }
+.anim-rise { animation: rise 1.5s ease-out infinite; }
+.fill-bottle-rect { animation: fillBottleAnim 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+/* Interactive Hover Effects */
+.process-node:hover .anim-spin, .process-node:hover .anim-spin-rev { animation-duration: 0.8s; }
+.process-node:hover .anim-spin-y { animation-duration: 0.2s; }
+.process-node:hover .anim-drop, .process-node:hover .anim-rise { animation-duration: 0.8s; }
+.process-node:hover .anim-pulse { animation-duration: 0.8s; }
+.process-node:hover .fill-bottle-rect { animation-duration: 1.5s; }
+.process-node:hover .svg-tank { stroke: var(--accent); }
+.process-node:hover .svg-glass { stroke: var(--accent); }
+
+/* ==========================================================================
+   FINALE SECTION (GUARANTEE & FULL NABL REPORT)
+   ========================================================================== */
+.section-wrapper { padding: var(--section-pad) 0; overflow: hidden; }
+.finale-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 5vw, 5rem); align-items: start; }
+@media(max-width: 1024px) { .finale-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+/* Integrated Typographic Guarantee */
+.guarantee-block { border-left: 3px solid var(--accent); padding-left: 2rem; margin-top: 2rem; position: relative; }
+.g-100 { font-family: var(--font-head); font-size: clamp(4rem, 6vw, 5rem); color: var(--accent); line-height: 0.9; font-weight: 600; margin-bottom: 0.5rem; text-shadow: 0 10px 30px var(--accent-glow);}
+.g-sub { font-family: var(--font-tech); font-size: 0.9rem; letter-spacing: 0.2em; color: var(--text); text-transform: uppercase; margin-bottom: 1rem; font-weight: 700; }
+
+/* Scrollable Comprehensive NABL Table */
+.nabl-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+  padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px); display: flex; flex-direction: column;
+}
+.nabl-header { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 1.5rem; align-items: center;}
+.nabl-scroller { width: 100%; }
+
+/* Sticky Left Column for Premium Scrolling Experience */
+.finale-sticky-col { position: sticky; top: 120px; display: flex; flex-direction: column; gap: 3.5rem; padding-bottom: 2rem; }
+
+.nabl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 2rem; }
+@media(max-width: 600px) { .nabl-grid { grid-template-columns: 1fr; } }
+.nabl-row { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-tech); }
+.nabl-row.full-width { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 8px;}
+@media(max-width: 600px) { .nabl-row.full-width { flex-direction: column; align-items: flex-start; gap: 0.5rem;} }
+.nabl-metric { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.4;}
+.nabl-value { font-family: var(--font-tech); font-size: 0.95rem; color: var(--accent); font-weight: 700; line-height: 1.3;}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer { background: var(--bg-panel); border-top: 1px solid var(--border); padding: 3rem 0; }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; }
+.footer-brand { display: flex; flex-direction: column; }
+.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; transition: color 0.3s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-legal { font-size: 0.7rem; color: var(--text-muted); line-height: 1.6; text-align: right; }
+
+@media(max-width: 900px) {
+  .footer-content { flex-direction: column; text-align: center; }
+  .footer-legal { text-align: center; }
+  .footer-links { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Single Uniform SVG Marker for all Pipeline Arrows -->
+<svg style="width:0;height:0;position:absolute;" aria-hidden="true">
+  <defs>
+    <!-- Explicitly points Right by default, auto-rotates natively to match line direction -->
+    <marker id="arrow-oil" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 2 L 6 5 L 0 8 z" fill="var(--c-oil)" />
+    </marker>
+  </defs>
+</svg>
+
+<nav id="mainNav">
+  <div class="nav-logo">
+    Jeevan Rekha
+    <span class="nav-tagline">AB Udyog Pvt Ltd</span>
+  </div>
+  <div class="theme-switcher">
+    <button class="theme-btn" onclick="setTheme('dark')" title="Clinical (Dark)"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+    <button class="theme-btn" onclick="setTheme('purity')" title="Purity"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button>
+    <button class="theme-btn active" onclick="setTheme('brand')" title="Brand"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg></button>
+  </div>
+</nav>
+
+<!-- ======================== HERO ======================== -->
+<section id="hero">
+  <div id="hero-svg-wrap">
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%;">
+      <!-- Ambient Steam Particles generated via JS -->
+      <g id="steam-group"></g>
+    </svg>
+  </div>
+  <div class="hero-content reveal">
+    <div class="phase-label" style="justify-content:center; margin-bottom:1.5rem; text-align:center;">Bio-Refined Engineering</div>
+    <h1 class="hero-title"><em>Physical Purity,</em><br>Scientifically Refined</h1>
+    <p class="body-text" style="max-width: 650px; margin: 0 auto; color:var(--text);">Experience the continuous mechanical, thermal, and <strong>enzymatic</strong> workflow that preserves every critical molecule of nature's finest oil across our 150 TPD digital twin.</p>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-num">300</div><div class="stat-lbl">TPD SEP Plant</div></div>
+      <div class="stat-box"><div class="stat-num">150</div><div class="stat-lbl">TPD Refinery</div></div>
+      <div class="stat-box"><div class="stat-num">0.07</div><div class="stat-lbl">PPM Phosphorus</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== UNIFIED PIPELINE MAP ======================== -->
+<section id="pipeline-section">
+  <div class="container">
+    <div class="phase-label" style="justify-content:center; font-size:1rem; margin-bottom:3rem; text-align:center;">Interactive P&ID Process Map</div>
+    <p class="body-text" style="text-align:center; max-width:600px; margin: -2rem auto 4rem; font-size:0.8rem;">Hover or tap any process node to accelerate live simulation and view detailed scientific parameters.</p>
+    
+    <div class="pipeline-grid">
+      
+      <!-- Node 1: Silo -->
+      <div class="process-node n-1">
+        <div class="node-header"><div class="node-title">01. Silo Intake<span>Raw Material</span></div></div>
+        <div class="node-svg-wrapper">
+          <svg class="node-svg" viewBox="0 0 100 120">
+            <!-- Detailed Silo -->
+            <path class="svg-detail" d="M25,90 L15,115 M75,90 L85,115" /> 
+            <path class="svg-tank" d="M20,20 L80,20 L80,70 L50,100 L20,70 Z" />
+            <line x1="20" y1="35" x2="80" y2="35" class="svg-detail" stroke-dasharray="2 2"/>
+            <line x1="20" y1="55" x2="80" y2="55" class="svg-detail" stroke-dasharray="2 2"/>
+            <!-- Precise Fill Animation inside silo -->
+            <clipPath id="silo-clip">
+              <path d="M22,22 L78,22 L78,68 L50,96 L22,68 Z" />
+            </clipPath>
+            <g clip-path="url(#silo-clip)">
+              <rect x="0" y="20" width="100" height="100" fill="var(--c-bran)" opacity="0.8">
+                <animate attributeName="y" values="100; 30; 100" dur="4s" repeatCount="indefinite" />
+              </rect>
+            </g>
+            <circle cx="50" cy="10" r="1.5" fill="var(--c-bran)" class="anim-drop" />
+          </svg>
+        </div>
+        <div class="node-desc-inline"><strong>Raw Intake:</strong> 100% traceably sourced. Extracted from the nutrient-rich brown layer of brown rice, not derived from a seed.</div>
+        <!-- Mobile Connector -->
+        <div class="pipe-mobile">
+          <svg style="width: 10px; height: 100%; overflow: visible;"><line x1="5" y1="0" x2="5" y2="100%" class="anim-flow-line" marker-end="url(#arrow-oil)"/></svg>
+        </div>
+      </div>
+
+      <!-- Connector 1->2 (Desktop Left to Right) -->
+      <div class="pipe-h p-1-2">
+        <svg style="width: 100%; height: 100%; overflow: visible;">
+          <line x1="0" y1="5" x2="100%" y2="5" class="anim-flow-line" marker-end="url(#arrow-oil)" />
+        </svg>
+      </div>
+
+      <!-- Node 2: Pelletizer -->
+      <div class="process-node n-2">
+        <div class="node-header"><div class="node-title">02. Pelletizer<span>Stabilization</span></div></div>
+        <div class="node-svg-wrapper">
+          <svg class="node-svg" viewBox="0 0 100 120">
+            <rect class="svg-tank" x="20" y="20" width="60" height="40" rx="4" />
+            <rect x="25" y="25" width="50" height="30" fill="var(--c-steam)" opacity="0.3" class="anim-pulse glow-steam" />
+            <path class="svg-tank" d="M40,60 L60,60 L55,90 L45,90 Z" />
+            <rect x="48" y="95" width="4" height="6" fill="var(--c-bran)" rx="2" class="anim-drop" />
+            <rect x="46" y="105" width="4" height="6" fill="var(--c-bran)" rx="2" class="anim-drop" style="animation-delay: 0.3s"/>
+          </svg>
+        </div>
+        <div class="node-desc-inline"><strong>Conditioning:</strong> Heating chamber with mechanical compression. Steam instantly neutralizes lipase enzyme. Forms porous pellets.</div>
+        <div class="pipe-mobile">
+          <svg style="width: 10px; height: 100%; overflow: visible;"><line x1="5" y1="0" x2="5" y2="100%" class="anim-flow-line" marker-end="url(#arrow-oil)"/></svg>
+        </div>
+      </div>
+
+      <!-- Connector 2->3 (Desktop Left to Right) -->
+      <div class="pipe-h p-2-3">
+        <svg style="width: 100%; height: 100%; overflow: visible;">
+          <line x1="0" y1="5" x2="100%" y2="5" class="anim-flow-line" marker-end="url(#arrow-oil)" />
+        </svg>
+      </div>
+
+      <!-- Node 3: Extractor -->
+      <div class="process-node n-3">
+        <div class="node-header"><div class="node-title">03. Extractor<span>Hexane Wash</span></div></div>
+        <div class="node-svg-wrapper">
+          <svg class="node-svg" viewBox="0 0 100 120">
+            <rect class="svg-tank" x="10" y="10" width="80" height="90" rx="5" />
+            <!-- Band Extractor Internal Details -->
+            <path d="M 20 65 L 80 65 M 20 75 L 80 75" class="svg-detail" stroke-dasharray="4 2" />
+            <circle cx="20" cy="70" r="5" class="svg-detail anim-spin" />
+            <circle cx="80" cy="70" r="5" class="svg-detail anim-spin" />
+            <!-- Hexane Sprays -->
+            <path d="M 25 10 L 25 30 M 50 10 L 50 30 M 75 10 L 75 30" stroke="var(--c-hexane)" stroke-width="2" class="glow-hexane"/>
+            <line x1="25" y1="30" x2="25" y2="45" stroke="var(--c-hexane)" stroke-width="2" class="anim-drop glow-hexane" />
+            <line x1="50" y1="30" x2="50" y2="45" stroke="var(--c-hexane)" stroke-width="2" class="anim-drop glow-hexane" style="animation-delay: 0.2s" />
+            <line x1="75" y1="30" x2="75" y2="45" stroke="var(--c-hexane)" stroke-width="2" class="anim-drop glow-hexane" style="animation-delay: 0.4s" />
+            <!-- Miscella Pool -->
+            <path d="M 12 85 L 88 85 L 60 98 L 40 98 Z" fill="var(--c-oil)" opacity="0.8" class="glow-oil" />
+          </svg>
+        </div>
+        <div class="node-desc-inline"><strong>Extraction:</strong> Continuous band extraction. Cyan hexane acts as a liquid magnet, dissolving pure oil into a rich Miscella.</div>
+        <div class="pipe-mobile">
+          <svg style="width: 10px; height: 100%; overflow: visible;"><line x1="5" y1="0" x2="5" y2="100%" class="anim-flow-line" marker-end="url(#arrow-oil)"/></svg>
+        </div>
+      </div>
+
+      <!-- Connector 3->4 (Desktop Left to Right) -->
+      <div class="pipe-h p-3-4">
+        <svg style="width: 100%; height: 100%; overflow: visible;">
+          <line x1="0" y1="5" x2="100%" y2="5" class="anim-flow-line" marker-end="url(#arrow-oil)" />
+        </svg>
+      </div>
+
+      <!-- Node 4: Evaporator -->
+      <div class="process-node n-4">
+        <div class="node-header"><div class="node-title">04. Evaporator<span>Thermal Loop</span></div></div>
+        <div class="node-svg-wrapper">
+          <svg class="node-svg" viewBox="0 0 100 120">
+            <defs>
+              <clipPath id="dt-clip">
+                <rect x="50" y="15" width="45" height="80" rx="3" />
+              </clipPath>
+            </defs>
+
+            <!-- Hexane Recovery Loop (Zero-Waste) -->
+            <path d="M 22.5 25 L 22.5 8 L 72.5 8 L 72.5 15" class="anim-flow-line glow-hexane" style="stroke: var(--c-hexane); stroke-width: 1.5; stroke-dasharray: 2 2;" />
+            <text x="47.5" y="6" class="svg-text-pid" fill="var(--c-hexane)" style="font-size: 4px; font-weight: bold; letter-spacing: 0.5px;">RECYCLE VAPOR</text>
+
+            <!-- LEFT: Miscella Evaporator -->
+            <rect class="svg-tank" x="10" y="25" width="25" height="60" rx="3" />
+            <!-- Heat Exchanger Tubes -->
+            <path class="svg-detail glow-steam anim-pulse" stroke="var(--c-steam)" d="M 15 25 L 15 85 M 22.5 25 L 22.5 85 M 30 25 L 30 85" stroke-dasharray="3 2" stroke-width="1.5" />
+            <!-- Flashing Hexane Bubbles -->
+            <circle cx="15" cy="55" r="1" fill="var(--c-hexane)" class="anim-rise glow-hexane" />
+            <circle cx="22.5" cy="70" r="1" fill="var(--c-hexane)" class="anim-rise glow-hexane" style="animation-delay: 0.2s" />
+            <circle cx="30" cy="40" r="1" fill="var(--c-hexane)" class="anim-rise glow-hexane" style="animation-delay: 0.4s" />
+            <!-- Oil Output dropping to next phase -->
+            <path d="M 22.5 85 L 22.5 110" stroke="var(--c-oil)" stroke-width="2" class="glow-oil" />
+            <circle cx="22.5" cy="95" r="1.5" fill="var(--c-oil)" class="anim-drop glow-oil" />
+
+            <!-- RIGHT: Desolventizer Toaster (DT) -->
+            <rect class="svg-tank" x="50" y="15" width="45" height="80" rx="3" />
+            
+            <g clip-path="url(#dt-clip)">
+              <!-- Central Rotating Shaft -->
+              <line x1="72.5" y1="15" x2="72.5" y2="95" stroke="var(--c-metal)" stroke-width="2" />
+              
+              <!-- Rotating Agitator Arms -->
+              <g class="anim-spin-y" style="transform-origin: 72.5px 55px;">
+                <line x1="55" y1="30" x2="90" y2="30" stroke="var(--text-muted)" stroke-width="1.5" />
+                <line x1="55" y1="50" x2="90" y2="50" stroke="var(--text-muted)" stroke-width="1.5" />
+                <line x1="55" y1="70" x2="90" y2="70" stroke="var(--text-muted)" stroke-width="1.5" />
+                <line x1="55" y1="90" x2="90" y2="90" stroke="var(--text-muted)" stroke-width="1.5" />
+              </g>
+
+              <!-- Fixed Heated Toaster Trays -->
+              <path d="M 50 35 L 68 35 M 77 35 L 95 35 M 50 55 L 68 55 M 77 55 L 95 55 M 50 75 L 68 75 M 77 75 L 95 75" stroke="var(--c-metal)" stroke-width="1" />
+              
+              <!-- Bottom Steam Sparger -->
+              <path d="M 55 90 L 68 90" stroke="var(--c-steam)" stroke-width="1.5" class="glow-steam" />
+              <circle cx="60" cy="85" r="1.5" fill="var(--c-steam)" class="anim-rise glow-steam" />
+              <circle cx="65" cy="65" r="1.5" fill="var(--c-steam)" class="anim-rise glow-steam" style="animation-delay:0.3s;" />
+
+              <!-- Hexane Vapor Rising to Recovery -->
+              <circle cx="85" cy="75" r="1.5" fill="var(--c-hexane)" class="anim-rise glow-hexane" style="animation-delay:0.1s;" />
+              <circle cx="55" cy="35" r="1.5" fill="var(--c-hexane)" class="anim-rise glow-hexane" style="animation-delay:0.5s;" />
+              <circle cx="80" cy="20" r="1.5" fill="var(--c-hexane)" class="anim-rise glow-hexane" style="animation-delay:0.2s;" />
+            </g>
+
+            <!-- DORB Yield (De-Oiled Bran) Dropping -->
+            <rect x="63" y="95" width="4" height="4" fill="var(--c-bran)" class="anim-drop" rx="1" />
+            <rect x="78" y="95" width="4" height="4" fill="var(--c-bran)" class="anim-drop" rx="1" style="animation-delay: 0.4s" />
+            <text x="72.5" y="112" class="svg-text-pid" fill="var(--c-bran)" style="font-size: 5px; font-weight: bold;">DORB</text>
+          </svg>
+        </div>
+        <div class="node-desc-inline"><strong>Desolventization:</strong> Zero-waste energy loop. Boiler evaporates hexane from the oil for recycling. Yields De-Oiled Rice Bran (DORB).</div>
+        <div class="pipe-mobile">
+          <svg style="width: 10px; height: 100%; overflow: visible;"><line x1="5" y1="0" x2="5" y2="100%" class="anim-flow-line" marker-end="url(#arrow-oil)"/></svg>
+        </div>
+      </div>
+
+      <!-- THE VERTICAL DROP (Node 4 down to Node 5) -->
+      <div class="pipe-v-bridge">
+        <svg style="width: 10px; height: 100%; overflow: visible;">
+          <line x1="5" y1="0" x2="5" y2="100%" class="anim-flow-line" marker-end="url(#arrow-oil)" />
+        </svg>
+      </div>
+
+      <!-- Node 5 (Rightmost on screen in Row 3) -->
+      <div class="process-node n-5">
+        <div class="node-header"><div class="node-title">05. Bio-Reactor<span>Enzyme Dosing</span></div></div>
+        <div class="node-svg-wrapper">
+          <svg class="node-svg" viewBox="0 0 100 120">
+            <path class="svg-glass" d="M20,30 L80,30 L80,90 L55,110 L45,110 L20,90 Z" />
+            <rect class="svg-tank" x="40" y="0" width="20" height="15" />
+            <!-- Precise Enzyme Drops completely contained -->
+            <circle cx="50" cy="20" r="2.5" fill="var(--c-enzyme)" class="anim-drop glow-enzyme" />
+            <circle cx="50" cy="20" r="2.5" fill="var(--c-enzyme)" class="anim-drop glow-enzyme" style="animation-delay: 0.5s" />
+            <!-- Liquid Level & Agitator -->
+            <clipPath id="enzyme-clip"><path d="M20,30 L80,30 L80,90 L55,110 L45,110 L20,90 Z" /></clipPath>
+            <g clip-path="url(#enzyme-clip)">
+                <rect x="0" y="60" width="100" height="60" fill="var(--c-oil)" opacity="0.6" />
+                <rect x="0" y="60" width="100" height="60" fill="var(--c-enzyme)" opacity="0.3" class="anim-pulse glow-enzyme" />
+            </g>
+            <line x1="50" y1="30" x2="50" y2="85" stroke="var(--c-metal)" stroke-width="2" />
+            <path d="M 35 80 L 65 80 M 40 85 L 60 85" stroke="var(--accent)" stroke-width="3" class="anim-spin-y" />
+            <rect x="70" y="40" width="25" height="15" fill="var(--bg)" stroke="var(--c-metal)" />
+            <text x="82.5" y="50" class="svg-text-pid anim-pulse" fill="var(--c-enzyme)" style="font-size:8px;">55°C</text>
+          </svg>
+        </div>
+        <div class="node-desc-inline"><strong>Bio-Refining:</strong> Natural biological enzymes (Phospholipase) dose at exactly 55°C, cleanly releasing impurities without harsh acids.</div>
+        <div class="pipe-mobile">
+          <svg style="width: 10px; height: 100%; overflow: visible;"><line x1="5" y1="0" x2="5" y2="100%" class="anim-flow-line" marker-end="url(#arrow-oil)"/></svg>
+        </div>
+      </div>
+
+      <!-- Connector 5->6 (Desktop flows Right to Left natively) -->
+      <div class="pipe-h p-5-6">
+        <svg style="width: 100%; height: 100%; overflow: visible;">
+          <line x1="100%" y1="5" x2="0" y2="5" class="anim-flow-line" marker-end="url(#arrow-oil)" />
+        </svg>
+      </div>
+
+      <!-- Node 6 -->
+      <div class="process-node n-6">
+        <div class="node-header"><div class="node-title">06. Dewaxing<span>Centrifuge Spin</span></div></div>
+        <div class="node-svg-wrapper">
+          <svg class="node-svg" viewBox="0 0 100 120">
+            <polygon class="svg-tank anim-spin-y" points="20,10 80,10 60,40 40,40" />
+            <rect class="svg-tank" x="25" y="55" width="50" height="45" rx="4" />
+            <clipPath id="chiller-clip"><rect x="25" y="55" width="50" height="45" rx="4" /></clipPath>
+            <g clip-path="url(#chiller-clip)">
+                <rect x="0" y="70" width="100" height="50" fill="var(--c-oil)" opacity="0.8" />
+                <path d="M35 80 L40 85 M40 80 L35 85 M37.5 78 L37.5 87 M33 82.5 L42 82.5" stroke="#fff" stroke-width="1" class="anim-drop" />
+                <path d="M60 90 L65 95 M65 90 L60 95 M62.5 88 L62.5 97 M58 92.5 L67 92.5" stroke="#fff" stroke-width="1" class="anim-drop" style="animation-delay: 0.5s" />
+            </g>
+            <path d="M20,65 L80,65 M20,75 L80,75 M20,85 L80,85" stroke="var(--c-hexane)" stroke-width="1" stroke-dasharray="2 2" class="glow-hexane anim-pulse" />
+          </svg>
+        </div>
+        <div class="node-desc-inline"><strong>Separation:</strong> Centrifuge spins out Lyso-Lecithin gums. Oil is chilled to 8°C to crystallize and filter out natural waxes.</div>
+        <div class="pipe-mobile">
+          <svg style="width: 10px; height: 100%; overflow: visible;"><line x1="5" y1="0" x2="5" y2="100%" class="anim-flow-line" marker-end="url(#arrow-oil)"/></svg>
+        </div>
+      </div>
+
+      <!-- Connector 6->7 (Desktop flows Right to Left natively) -->
+      <div class="pipe-h p-6-7">
+        <svg style="width: 100%; height: 100%; overflow: visible;">
+          <line x1="100%" y1="5" x2="0" y2="5" class="anim-flow-line" marker-end="url(#arrow-oil)" />
+        </svg>
+      </div>
+
+      <!-- Node 7 -->
+      <div class="process-node n-7">
+        <div class="node-header"><div class="node-title">07. The Flash<span>Vacuum Deodorizer</span></div></div>
+        <div class="node-svg-wrapper">
+          <svg class="node-svg" viewBox="0 0 100 120">
+            <defs>
+              <clipPath id="flash-clip">
+                <rect x="30" y="15" width="40" height="95" rx="4" />
+              </clipPath>
+            </defs>
+            
+            <!-- Vacuum Line pulling FFAs out top -->
+            <path d="M 50 15 L 50 5 L 80 5" stroke="var(--text-muted)" stroke-width="1.5" fill="none" stroke-dasharray="2 2" class="anim-flow-line" />
+            <text x="65" y="13" class="svg-text-pid" fill="var(--text-muted)" style="font-size: 5px;">FFAs</text>
+
+            <!-- Main Column -->
+            <rect class="svg-tank" x="30" y="15" width="40" height="95" rx="4" />
+            
+            <g clip-path="url(#flash-clip)">
+                <!-- Dense Structured Packing Layers -->
+                <path class="svg-detail" d="M30,30 L70,30 M30,45 L70,45 M30,60 L70,60 M30,75 L70,75 M30,90 L70,90" stroke-width="1" />
+                <!-- Zig-zag packing details -->
+                <path class="svg-detail" d="M30,30 L35,45 L40,30 L45,45 L50,30 L55,45 L60,30 L65,45 L70,30 M30,45 L35,60 L40,45 L45,60 L50,45 L55,60 L60,45 L65,60 L70,45 M30,60 L35,75 L40,60 L45,75 L50,60 L55,75 L60,60 L65,75 L70,60 M30,75 L35,90 L40,75 L45,90 L50,75 L55,90 L60,75 L65,90 L70,75" stroke-width="0.5" stroke="var(--c-metal)" opacity="0.6" />
+
+                <!-- Steam Sparger at Bottom -->
+                <path d="M30,100 L70,100" stroke="var(--c-metal)" stroke-width="2" />
+                <path d="M40,100 L40,95 M50,100 L50,95 M60,100 L60,95" stroke="var(--c-steam)" stroke-width="1.5" class="glow-steam" />
+
+                <!-- High Vacuum Steam Rising -->
+                <circle cx="35" cy="85" r="1.5" fill="var(--c-steam)" class="anim-rise glow-steam" />
+                <circle cx="65" cy="70" r="1.5" fill="var(--c-steam)" class="anim-rise glow-steam" style="animation-delay: 0.3s;" />
+                <circle cx="50" cy="40" r="1.5" fill="var(--c-steam)" class="anim-rise glow-steam" style="animation-delay: 0.6s;" />
+                <circle cx="45" cy="20" r="1.5" fill="var(--c-steam)" class="anim-rise glow-steam" style="animation-delay: 0.1s;" />
+
+                <!-- Pure Oil Trickling Down -->
+                <circle cx="50" cy="25" r="1.5" fill="var(--c-oil)" class="anim-drop glow-oil" />
+                <circle cx="40" cy="50" r="1.5" fill="var(--c-oil)" class="anim-drop glow-oil" style="animation-delay: 0.4s;" />
+                <circle cx="60" cy="65" r="1.5" fill="var(--c-oil)" class="anim-drop glow-oil" style="animation-delay: 0.7s;" />
+                <circle cx="50" cy="80" r="1.5" fill="var(--c-oil)" class="anim-drop glow-oil" style="animation-delay: 0.2s;" />
+                
+                <!-- Bottom Oil Pool -->
+                <rect x="30" y="100" width="40" height="15" fill="var(--c-oil)" opacity="0.8" class="glow-oil" />
+            </g>
+
+            <!-- Technical Callouts -->
+            <rect x="2" y="45" width="26" height="12" fill="var(--bg)" stroke="var(--c-metal)" rx="2" />
+            <text x="15" y="53" class="svg-text-pid anim-pulse" fill="var(--c-steam)" style="font-size: 6px; font-weight: bold;">260°C</text>
+            
+            <rect x="62" y="25" width="36" height="12" fill="var(--bg)" stroke="var(--c-metal)" rx="2" />
+            <text x="80" y="33" class="svg-text-pid" fill="var(--accent2)" style="font-size: 5px; font-weight: bold; letter-spacing: 0.5px;">HIGH VAC</text>
+          </svg>
+        </div>
+        <div class="node-desc-inline"><strong>Physical Refining:</strong> High-Vacuum Steam Distillation at 260°C strips free fatty acids while locking in maximum Gamma-Oryzanol.</div>
+        <div class="pipe-mobile">
+          <svg style="width: 10px; height: 100%; overflow: visible;"><line x1="5" y1="0" x2="5" y2="100%" class="anim-flow-line" marker-end="url(#arrow-oil)"/></svg>
+        </div>
+      </div>
+
+      <!-- Connector 7->8 (Desktop flows Right to Left natively) -->
+      <div class="pipe-h p-7-8">
+        <svg style="width: 100%; height: 100%; overflow: visible;">
+          <line x1="100%" y1="5" x2="0" y2="5" class="anim-flow-line" marker-end="url(#arrow-oil)" />
+        </svg>
+      </div>
+
+      <!-- Node 8 (Leftmost) -->
+      <div class="process-node n-8">
+        <div class="node-header"><div class="node-title">08. Final Yield<span>Bio-Refined Oil</span></div></div>
+        <div class="node-svg-wrapper">
+          <svg class="node-svg" viewBox="0 0 100 120">
+            <defs>
+              <clipPath id="node-08-clip">
+                <path d="M42,20 L58,20 L58,35 C58,45 75,55 75,100 C75,115 25,115 25,100 C25,55 42,45 42,35 Z" />
+              </clipPath>
+            </defs>
+            <path class="svg-glass" d="M42,20 L58,20 L58,35 C58,45 75,55 75,100 C75,115 25,115 25,100 C25,55 42,45 42,35 Z" />
+            
+            <!-- Perfect Automated Liquid Fill Animation -->
+            <g clip-path="url(#node-08-clip)">
+              <rect x="0" y="120" width="100" height="100" fill="var(--c-oil)" class="glow-oil fill-bottle-rect" />
+            </g>
+            
+            <circle cx="50" cy="10" r="1.5" fill="var(--c-oil)" class="anim-drop glow-oil" />
+            <rect x="40" y="15" width="20" height="8" fill="var(--c-metal)" rx="2" />
+          </svg>
+        </div>
+        <div class="node-desc-inline"><strong>Final Output:</strong> Luminous, pure gold Rice Bran Oil. Naturally Bio-Refined with 0.07 ppm Phosphorus. Ready for distribution.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FINALE (GUARANTEE & EXPANDED NABL DATA) ======================== -->
+<section id="stage-finale" class="section-wrapper" style="border-bottom:none;">
+  <div class="container">
+    <div class="finale-grid">
+      
+      <!-- Left Column: Narrative & Integrated Guarantee (Now Sticky) -->
+      <div class="reveal">
+        <div class="finale-sticky-col">
+          <div>
+            <h2 class="headline" style="margin-bottom: 1rem;">Grain to<br><em>Golden Oil</em></h2>
+            <p class="body-text">The result of this rigorous, continuous architecture is Jeevan Rekha. A premium golden oil, proudly a product of India. Engineered without caustic soda to preserve delicate antioxidants and ensure superior molecular integrity.</p>
+          </div>
+
+          <!-- Integrated typographic guarantee -->
+          <div class="guarantee-block">
+            <div class="g-100">100%</div>
+            <div class="g-sub">Physically Refined</div>
+            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 0; max-width: 350px;">
+              Engineered without caustic soda to protect delicate antioxidants like Gamma-Oryzanol and preserve the oil's natural molecular integrity. No shortcuts.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Exclusive Full NABL Report (Unrestricted Height) -->
+      <div class="reveal">
+        <div class="nabl-card" style="margin-top: 0;">
+          <div class="nabl-header">
+            <span style="font-family:var(--font-head); font-size:clamp(1.2rem, 2vw, 1.5rem); font-weight:600; color:var(--text);">NABL Final Analysis</span>
+            <span style="font-family:var(--font-tech); font-size:0.7rem; color:var(--bg); background:var(--accent2); padding:0.35rem 0.8rem; border-radius:4px; font-weight:700;">VERIFIED</span>
+          </div>
+          
+          <div class="nabl-scroller">
+            <div class="nabl-grid">
+              <div class="nabl-row">
+                <span class="nabl-metric">Appearance</span>
+                <span class="nabl-value" style="font-size: 0.85rem;">Clear Liquid</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Organoleptic</span>
+                <span class="nabl-value" style="font-size: 0.85rem;">No Rancidity</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Cloud Point</span>
+                <span class="nabl-value">3.0 °C</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">γ-Oryzanol Min</span>
+                <span class="nabl-value" style="color:var(--accent2);">>1.3 %</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Colour (Lovibond)</span>
+                <span class="nabl-value">11.6 Units</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Free Fatty Acids</span>
+                <span class="nabl-value">0.089 %</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Moisture Max</span>
+                <span class="nabl-value">0.013 %</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Peroxide Value</span>
+                <span class="nabl-value">0.56 meq/kg</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Refractive Index @40°C</span>
+                <span class="nabl-value">1.4656</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Saponification Val</span>
+                <span class="nabl-value">187.05</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Iodine Value</span>
+                <span class="nabl-value">98.93</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Unsap. Matter</span>
+                <span class="nabl-value">3.0 %</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Flash Point</span>
+                <span class="nabl-value">>250 °C</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Phosphorus Max</span>
+                <span class="nabl-value">0.07 ppm</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Total Polar Comp.</span>
+                <span class="nabl-value">5 %</span>
+              </div>
+              <div class="nabl-row">
+                <span class="nabl-metric">Hexane Content</span>
+                <span class="nabl-value">Nil</span>
+              </div>
+              
+              <!-- Full width row for bulk tests -->
+              <div class="nabl-row full-width" style="margin-top: 1rem;">
+                <span class="nabl-metric" style="max-width: 60%;">Tricresyl Phosphate / Argemone / Hydrocyanic / Karanja / Linseed / Castor / Cottonseed / Mineral Oil Tests</span>
+                <span class="nabl-value" style="color:var(--accent2); background: rgba(0, 229, 255, 0.1); padding: 0.4rem 1rem; border-radius: 4px;">NEGATIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FOOTER ======================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size: 1.2rem;">Jeevan Rekha</div>
+        <div class="nav-tagline">AB Udyog Pvt Ltd</div>
+      </div>
+      <div class="footer-links">
+        <a href="#pipeline-section">Interactive Map</a>
+        <a href="#stage-finale">Analysis Report</a>
+      </div>
+      <div class="footer-legal">
+        &copy; 2026 AB Udyog Pvt Ltd. All rights reserved.<br>
+        Scientifically Refined in Kolkata, India.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ======================== THEME MANAGEMENT ========================
+setTheme('brand'); // Default to Logo colors
+
+function setTheme(t) {
+  document.body.setAttribute('data-theme', t);
+  document.querySelectorAll('.theme-btn').forEach((b,i) => {
+    b.classList.remove('active');
+    if((t==='dark'&&i===0)||(t==='purity'&&i===1)||(t==='brand'&&i===2)) b.classList.add('active');
+  });
+}
+
+// ======================== CURSOR ========================
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  if(cursor) { cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; }
+});
+
+function animRing() {
+  rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+  if(cursorRing) { cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px'; }
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// ======================== GSAP SCROLL & REVEALS ========================
+window.addEventListener('load', () => {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.refresh();
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.fromTo(el, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' }});
+  });
+
+  // SVG Initialization
+  initHeroParticles();
+});
+
+// ======================== HERO SVG AMBIENT PARTICLES ========================
+function initHeroParticles() {
+  // Subtle Ambient Steam Particles Generation
+  const steamGroup = document.getElementById('steam-group');
+  if(!steamGroup) return;
+
+  for(let i=0; i<35; i++) {
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("r", Math.random() * 3 + 1); // Much smaller and subtler
+    circle.setAttribute("cx", Math.random() * 1000);
+    circle.setAttribute("cy", 600 + Math.random() * 100);
+    circle.setAttribute("class", "steam-particle");
+    steamGroup.appendChild(circle);
+
+    gsap.to(circle, {
+      y: -700 - Math.random() * 300,
+      x: "+=" + (Math.random() * 60 - 30),
+      opacity: 0,
+      duration: Math.random() * 8 + 6,
+      repeat: -1,
+      ease: "none",
+      delay: Math.random() * 5
+    });
+  }
+}
+</script>
+</body>
+</html>
